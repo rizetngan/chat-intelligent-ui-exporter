@@ -135,7 +135,7 @@ test('prose HTML kept as is loses scripts, event attributes and script URLs; SVG
   assert.match(out, /<svg viewBox="0 0 1 1"><circle r="1"><\/circle><\/svg>/);assert.match(out, /<img src="https:\/\/e\.x\/a\.png">/);
   // The frame leaves a notice in its place; the link keeps its text, marked, pointing at the explanation.
   assert.match(out, /<details class="fx-box"><summary>Removed: &lt;iframe&gt; — embedded page<\/summary>/);
-  assert.match(out, /<a class="fx-inline" title="Removed: link address\.[^"]*" href="https:\/\/github\.com\/letheli710\/chat-intelligent-ui-exporter\/blob\/main\/docs\/html-filter\.md#links"[^>]*>b<\/a>/);
+  assert.match(out, /<a class="fx-inline" title="Removed: link address\.[^"]*" href="https:\/\/github\.com\/rizetngan\/pagecraft-editor\/blob\/main\/docs\/html-filter\.md#links"[^>]*>b<\/a>/);
 });
 test('removed content that showed on the page leaves an English notice linking to its section; invisible parts go silently', () => {
   const {sanitize} = require('../extension/html-export');
@@ -172,7 +172,7 @@ test('script URLs hidden by tabs, line breaks or control characters are removed 
   for (const href of hidden) {
     const out = sanitize(`<a href="${href}">a</a><svg><a href="${href}"><text>b</text></a><a xlink:href="${href}"><text>c</text></a><use href="${href}"></use></svg>`, doc, 'real');
     // Only the explanation link is left, on the HTML link; the SVG ones lose theirs.
-    assert.doesNotMatch(out.replace(/href="https:\/\/github\.com\/letheli710\/chat-intelligent-ui-exporter\/blob\/main\/docs\/html-filter\.md#links"/, ''), /href/, href);
+    assert.doesNotMatch(out.replace(/href="https:\/\/github\.com\/rizetngan\/pagecraft-editor\/blob\/main\/docs\/html-filter\.md#links"/, ''), /href/, href);
     assert.match(out, /^<a class="fx-inline"/, href);
   }
   // Ordinary links, local files and inline pictures are kept as they were.
