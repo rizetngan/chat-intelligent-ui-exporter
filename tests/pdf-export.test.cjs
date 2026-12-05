@@ -88,12 +88,12 @@ test('pdf-check reads every Markdown line, table cells one by one, formulas as t
   const units = expectedUnits('# T\n\n## ChatGPT\n\n| a | b |\n| --- | --- |\n| [x](https://e/) | \\*y\\* |\n\n> [!note]- 卡片文字\n> 正文 $\\alpha$\n\n```js\nlet a = 1;\n```\n\n![图](assets/a.png)').map(u => u.text.trim());
   assert.deepEqual(units, ['T', 'ChatGPT', 'a', 'b', 'x', '*y*', '正文 α', 'let a = 1;']);
 });
-test('the print page is a web-accessible extension page; permissions are the panel redesign\'s', () => {
+test('the print page is a web-accessible extension page; the extension only requests its existing chat and local file permissions', () => {
   const m = JSON.parse(fs.readFileSync('extension/manifest.json', 'utf8'));
   assert.ok(m.web_accessible_resources[0].resources.includes('print.html'));
   // storage: the settings shared by the sidebar, the toolbar panel and the settings tab; the ChatGPT hosts as the content scripts.
-  // No activeTab: the toolbar panel and the shortcut act only on ChatGPT tabs, which the host permissions already cover.
-  assert.deepEqual(m.permissions, ['scripting', 'downloads', 'storage']);assert.deepEqual(m.host_permissions, ['https://images.openai.com/*', 'https://chatgpt.com/*', 'https://chat.openai.com/*']);
+  // activeTab and file access support the user-initiated, already-open local HTML editor (v4).
+  assert.deepEqual(m.permissions, ['scripting', 'activeTab', 'downloads', 'storage']);assert.deepEqual(m.host_permissions, ['https://images.openai.com/*', 'file:///*', 'https://chatgpt.com/*', 'https://chat.openai.com/*']);
   const page = fs.readFileSync('extension/print.html', 'utf8');
   for (const s of ['marked.umd.js', 'dil-render.js', 'pdf-export.js']) {assert.match(page, new RegExp(`<script src="${s}"></script>`));assert.ok(fs.existsSync(`extension/${s}`));}
   assert.doesNotMatch(page, /<script>(?!<)/, 'no inline script (extension pages forbid it)');

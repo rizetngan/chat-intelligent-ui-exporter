@@ -99,7 +99,7 @@ chat.addEventListener('scroll',()=>{const far=document.getElementById('far');if(
         if(side.hidden)document.querySelector('[data-archive-owned="fast-text-dock"]').shadowRoot.getElementById('dSelect').click();
       });
       await page.waitForFunction(()=>{const s=document.querySelector('[data-archive-owned="fast-text"]')?.shadowRoot;return s?.querySelector('#list input')&&!s.querySelector('#export')?.disabled;},{timeout:30000});
-      await page.evaluate(()=>document.querySelector('[data-archive-owned="fast-text"]').shadowRoot.getElementById('export').click());
+      await page.evaluate(()=>document.querySelector('[data-archive-owned="fast-text"]').shadowRoot.getElementById('edit').click());
     };
     let editorScreenshotSaved=false;
     const chooseZip = async () => {

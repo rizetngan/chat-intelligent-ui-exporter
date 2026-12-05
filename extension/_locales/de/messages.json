@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Chat & Intelligent UI Exporter for ChatGPT",
+    "message": "PageCraft Editor",
     "description": "Extension name (the same in every language)."
   },
   "extDescription": {
@@ -8,7 +8,7 @@
     "description": "Store and chrome://extensions description, at most 132 characters."
   },
   "actionTitle": {
-    "message": "Chat & Intelligent UI Exporter for ChatGPT",
+    "message": "PageCraft Editor",
     "description": "Tooltip of the toolbar button."
   },
   "cmdToggleSidebar": {

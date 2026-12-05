@@ -31,7 +31,7 @@ async function runExport(raw, {locale, ...options} = {}) {
 // hash: the page is opened with it (a 「回到原对话」 link, #cx-anim=…). setup(w): runs before the panel
 // code, to put the chat on the page or replace what the browser has. after(w): awaited once the
 // export is done, before the results are read (to wait for what goes on in the page meanwhile).
-async function exportIn(raw, {respond, storage = {}, fault, searchImages = false, html = null, maps = true, mode = 'zip', snapshot, appPreview, message, visible = false, link = 'none', ask = false, answer, preview = false, then, hash = '', setup, after, beforeEditorExport} = {}) {
+async function exportIn(raw, {respond, storage = {}, fault, searchImages = false, html = null, maps = true, mode = 'zip', snapshot, appPreview, message, visible = false, link = 'none', ask = false, answer, preview = false, then, hash = '', setup, after, beforeEditorExport, direct=false} = {}) {
   const id = raw.conversation_id || 'chat';
   const dom = new JSDOM('<div></div>', {url:`https://chatgpt.com/c/${id}${hash}`, runScripts:'outside-only', ...(visible ? {pretendToBeVisual:true} : {})}), w = dom.window;
   // ChatGPT titles the tab after the chat.
@@ -93,6 +93,7 @@ async function exportIn(raw, {respond, storage = {}, fault, searchImages = false
     createDraft:Editor.createDraft,
     composeHtmlItems:Editor.composeHtmlItems,
     mount(draft, options) {
+      if(direct)errors.push('Direct export unexpectedly mounted the editor');
       // Integration tests exercise the normal entry point, then immediately choose the
       // same export format in the workbench. Unit tests cover the real workbench UI.
       editorExportPromise=new Promise(resolve=>w.setTimeout(async()=>{
@@ -116,11 +117,15 @@ async function exportIn(raw, {respond, storage = {}, fault, searchImages = false
     if (card && typeof answer === 'function') {asked = card.textContent;await answer(card, w);return;}
     if (card) {asked = card.textContent;const remember = answer === 'always' || answer === 'never';if (remember) card.querySelector('[data-a="mute"]').checked = true;
       card.querySelector(`button[data-a="${answer === 'always' ? 'yes' : answer === 'never' ? 'no' : answer}"]`).click();return;}await new Promise(r => setTimeout(r, 5));}})();
-  s.getElementById(preview ? 'preview' : 'export').click();await new Promise(r => setTimeout(r, 20));await answering;if(editorExportPromise)await editorExportPromise;await idle();
+  if(direct&&!preview){
+    s.getElementById('export').click();
+    await s.getElementById('exportFormats').onclick({target:s.querySelector('[data-format="'+editorExportMode+'"]')});
+  }else s.getElementById(preview ? 'preview' : 'edit').click();
+  await new Promise(r => setTimeout(r, 20));await answering;if(editorExportPromise)await editorExportPromise;await idle();
   const previewText = preview ? s.getElementById('output').value : null;
   // The reader closes what the first export left (×), then exports again.
   if (then) {w.document.querySelector('[data-archive-owned="fast-text-ask"]')?.shadowRoot.querySelector('[data-a="x"]')?.click();await new Promise(r => setTimeout(r, 400));
-    editorExportMode=then;editorExportPromise=null;s.getElementById('export').click();await new Promise(r => setTimeout(r, 20));if(editorExportPromise)await editorExportPromise;await idle();}
+    editorExportMode=then;editorExportPromise=null;s.getElementById('edit').click();await new Promise(r => setTimeout(r, 20));if(editorExportPromise)await editorExportPromise;await idle();}
   await after?.(w);
   if (mode === 'pdf') for (let i = 0; i < 400 && !printed; i++) await new Promise(r => setTimeout(r, 5));
   if (titles) {w.dispatchEvent(new w.MessageEvent('message', {data:{type:'pdf:done'}, origin:'chrome-extension://x', source:printPage}));titles.after = w.document.title;}

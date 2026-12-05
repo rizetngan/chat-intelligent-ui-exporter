@@ -227,7 +227,7 @@ form{position:fixed;bottom:28px;left:calc(260px + (100vw - 260px - 768px) / 2);w
     check(/^已选 \d+ \/ \d+$/.test(await shadowText('fast-text', '#count')), `filters update the count (${await shadowText('fast-text', '#count')})`);
     await (await inShadow('fast-text', '#all')).click();
     await page.evaluate(() => {document.querySelector('[data-archive-owned="fast-text-dock"]').shadowRoot.querySelector('[data-kind="md"]').click();});
-    await (await inShadow('fast-text', '#export')).click();
+    await (await inShadow('fast-text', '#edit')).click();
     files = await waitDownload(5);
     check(files.includes(`${title} - ${today} (1).md`), `the sidebar's 导出 downloads the Markdown (${files.join(', ')})`);
     const md = fs.readFileSync(path.join(downloads, `${title} - ${today} (1).md`), 'utf8');

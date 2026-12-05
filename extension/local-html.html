@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local HTML Editor</title><link rel="stylesheet" href="local-html.css"></head>
+<body>
+<header class="top">
+  <div class="mark" aria-hidden="true">✎</div><div class="document"><strong id="fileName">Local HTML Editor</strong><span id="docMeta">Offline workspace</span></div>
+  <div class="actions">
+    <span id="status" role="status" aria-live="polite"></span>
+    <button id="open">Open HTML</button>
+    <div class="actions active-actions" id="fileActions" hidden>
+      <button id="undo" class="icon" disabled aria-label="Undo">↶</button><button id="redo" class="icon" disabled aria-label="Redo">↷</button>
+      <button id="revert" disabled>Restore</button>
+      <button id="toggleEditor" aria-controls="toolsPane" aria-expanded="false">Edit</button>
+      <div class="themes" role="group"><button id="light" aria-pressed="true">Light</button><button id="dark" aria-pressed="false">Dark</button></div>
+      <div class="output"><button id="output" class="primary" aria-expanded="false" aria-controls="exportMenu">Export ▾</button><div id="exportMenu" class="popover" hidden><button id="save">Save HTML copy</button></div></div>
+      <button id="close" class="icon close" aria-label="Close">×</button>
+    </div>
+  </div>
+</header>
+<div id="recovery" class="recovery" hidden><span id="recoveryText"></span><button id="restore">Restore draft</button><button id="startFresh">Start fresh</button></div>
+<input type="file" id="file" accept=".html,.htm,text/html" hidden><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+<main id="empty"><section><small>Offline editing</small><h1>Open an HTML file</h1><p>Select text or an image, edit it, and save a separate copy.</p><button id="start" class="primary">Choose a file</button><p class="aside">You can also drop an .html file here.</p></section></main>
+<main id="desk" hidden>
+  <aside id="outline" aria-label="Outline"><div class="pane-head"><strong id="outlineTitle">Outline</strong><span id="outlineCount"></span></div><div class="outline-search"><label class="sr" for="find">Filter content</label><input id="find" type="search" placeholder="Filter content"></div><div id="items"></div></aside>
+  <aside id="toolsPane" aria-label="Editing tools" hidden>
+    <div class="pane-head"><strong id="toolsTitle">Edit</strong><button id="hideEditor" class="quiet" aria-label="Hide editing tools">×</button></div>
+    <div class="tool-content"><h2 id="selectedTitle"></h2><p id="toolHint"></p>
+      <div class="tool-actions"><button id="locate" hidden>Find in preview</button><button id="replace" hidden>Replace image</button><button id="deleteBlock" class="danger" hidden>Delete selection</button><button id="deleteQa" class="danger" hidden>Delete this Q&amp;A</button></div>
+    </div>
+    <label id="draftControl"><input id="remember" type="checkbox"> Keep a draft in this browser</label>
+  </aside>
+  <section id="canvas" aria-label="Preview"><div class="pane-head"><div class="preview-title"><strong id="previewTitle">Preview</strong><span id="sectionLabel"></span></div><span id="previewHint"></span></div>
+    <div id="fields" hidden></div>
+    <div class="frame-wrap"><iframe id="preview" title="Isolated HTML preview" sandbox="allow-same-origin"></iframe></div>
+  </section>
+</main>
+<script src="local-html-app.js"></script></body></html>

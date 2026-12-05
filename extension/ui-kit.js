@@ -318,12 +318,19 @@
 #stop{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 9px;font-size:12px;display:inline-flex;gap:4px;align-items:center}
 #stop .ic{width:12px;height:12px}
 #stop:disabled{display:none}
-.sbrow{display:flex;align-items:center;gap:8px}
+.sbrow{position:relative;display:flex;align-items:center;gap:8px}
 #count{font-size:12px;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #export{border:0;background:var(--pri);color:var(--onpri);border-radius:999px;padding:9px 16px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 #export:hover{filter:brightness(1.06)}
 #export:disabled{opacity:.5;cursor:default}
-#exportPill{width:124px;flex:none}
+#edit{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);padding:8px 11px;font-size:13px;font-weight:600}
+#edit:hover,#exportFormats button:hover{background:var(--tint)}
+#edit:disabled{opacity:.5;cursor:default}
+#exportPill{min-width:68px;max-width:46%;flex:none}
+#exportFormats{position:absolute;z-index:4;right:0;bottom:calc(100% + 6px);min-width:154px;max-width:100%;padding:5px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 5px 18px #0004}
+#exportFormats[hidden]{display:none}
+#exportFormats button[hidden]{display:none}
+#exportFormats button{display:block;width:100%;border:0;background:none;text-align:start;border-radius:7px;padding:6px 9px;font-size:13px;color:inherit}
 #exportPill>#export{flex:1;min-width:0;justify-content:center;padding-left:8px;padding-right:8px;white-space:normal;text-align:center;line-height:1.15;overflow-wrap:anywhere}
 #exportPill>.oopen{padding-left:10px;padding-right:12px}
 #exportPill.tight>.oopen span{display:none}

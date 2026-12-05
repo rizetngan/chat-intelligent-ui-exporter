@@ -39,7 +39,7 @@
   // Where something the reader would have seen is removed, a dashed box says what and why, and links
   // to that section of docs/html-filter.md. Technical notes, so English only, like an HTTP error page.
   // Things that never showed (scripts, styles, meta) go silently.
-  const FILTER_DOC = 'https://github.com/letheli710/chat-intelligent-ui-exporter/blob/main/docs/html-filter.md';
+  const FILTER_DOC = 'https://github.com/rizetngan/pagecraft-editor/blob/main/docs/html-filter.md';
   const FILTER_NOTES = {
     'embedded-pages': {what:'embedded page', why:'Embedded pages and objects can run their own code inside this file, so they are not kept.'},
     media: {what:'audio or video player', why:'Players load and run content from the web, so they are not kept.'},
@@ -664,7 +664,7 @@ html[data-theme="dark"] .chip:hover{background:#2b323d}
     const when = input.exportedAt || new Date().toISOString();
     const header=input.exportHeader||{};
     const source=escapeHtml(t('md.source', '\u0001')).replace('\u0001', `<a href="${escapeHtml(/^https?:/i.test(input.url || '') ? input.url : '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(input.url || '')}</a>`);
-    const details=escapeHtml(t('html.exportedAt', when.replace('T', ' ').replace(/\.\d+Z$/, ' UTC')))+' · Chat &amp; Intelligent UI Exporter for ChatGPT '+escapeHtml(input.version||'');
+    const details=escapeHtml(t('html.exportedAt', when.replace('T', ' ').replace(/\.\d+Z$/, ' UTC')))+' · PageCraft Editor '+escapeHtml(input.version||'');
     const removeLabel=escapeHtml(t('editor.remove'));
     const removeButton=field=>`<button type="button" class="header-remove" data-editor-header-remove="${field}" title="${removeLabel}" aria-label="${removeLabel}">×</button>`;
     const row=(field,fallback,tag,css='')=>{
@@ -683,7 +683,7 @@ html[data-theme="dark"] .chip:hover{background:#2b323d}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="generator" content="Chat &amp; Intelligent UI Exporter for ChatGPT ${escapeHtml(input.version || '')}">
+<meta name="generator" content="PageCraft Editor ${escapeHtml(input.version || '')}">
 <title>${escapeHtml(typeof header.title==='string'?header.title:title)}</title>
 <style>${R.CARD_CSS}\n${R.LIVE_CSS}\n${pageCss() + DARK_PAGE_CSS + DARK_CONTENT_DETAILS + R.darkDetailCss('html[data-theme="dark"]')}</style>
 </head>

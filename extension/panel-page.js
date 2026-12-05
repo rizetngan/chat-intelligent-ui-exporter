@@ -2,11 +2,11 @@
 // component; the panel also shows the current chat with one export button.
 (async () => {
   const S=globalThis.ChatExportSettings,UI=globalThis.ChatExportUI,I18n=globalThis.ChatExportI18n,t=I18n.t,icon=UI.icon,esc=UI.esc;
-  const popup=document.body.dataset.page==='popup',body=document.body,repo='https://github.com/letheli710/chat-intelligent-ui-exporter';
+  const popup=document.body.dataset.page==='popup',body=document.body,repo='https://github.com/rizetngan/pagecraft-editor';
   const store=S.open();await store.ready;
   // The page is drawn in the language picked; picking another draws it again.
   I18n.setLocale(store.values.language);document.documentElement.lang=I18n.tag;
-  document.title=popup?'Chat & Intelligent UI Exporter for ChatGPT':t('panel.settingsTitle');
+  document.title=popup?'PageCraft Editor':t('panel.settingsTitle');
   document.head.insertAdjacentHTML('beforeend',`<style>${UI.css}${css()}</style>`);
   body.classList.add('cx');
   const scheme=matchMedia('(prefers-color-scheme: dark)'),theme=()=>body.classList.toggle('dark',scheme.matches);theme();scheme.addEventListener('change',theme);
@@ -15,14 +15,10 @@
   const loaded=chrome.runtime.getManifest().version,stale=loaded!==S.version;
   const ver=`<span class="xver${stale?' warn':''}" id="ver" tabindex="0" data-tip="${esc(stale?t('panel.staleTip',loaded,S.version):UI.TIPS.ver)}"><i></i>v${S.version}</span>`;
   const warn=`<div class="xwarn" id="warn" hidden><span id="warnText"></span><button class="xb ghost sm" id="warnBtn" type="button"></button></div>`;
-  // 反馈 opens the Google Form (no e-mail address of ours is shown). Its first question is
-  // filled in with the version, language, Chrome and system, so a report says where it broke.
-  const browser=(navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1],os=navigator.userAgentData?.platform||navigator.platform;
-  const env=[`v${S.version}`,I18n.tag,browser&&`Chrome ${browser}`,os].filter(Boolean).join(' · ');
-  const form=`https://docs.google.com/forms/d/e/1FAIpQLSemj8AaDckqB2NJ_tsb3VW2jG1AxM-NIrmKJMom8IXtjUYgaQ/viewform?usp=pp_url&entry.109250588=${encodeURIComponent(env)}`;
+  const form=repo;
   const foot=`<div class="xft">${popup?`<a id="openTab" href="#">${icon('ext')}${esc(t('panel.openTab'))}</a>`:''}<span class="grow"></span><a href="${esc(form)}" target="_blank" rel="noopener">${esc(t('panel.feedback'))}</a><a href="${repo}" target="_blank" rel="noopener">GitHub</a></div>`;
   body.innerHTML=popup
-    ?`<div class="xhd"><div class="logo">${icon('logo')}</div><b>Chat &amp; Intelligent UI Exporter for ChatGPT</b>${ver}</div>${warn}<div class="xhero" id="hero"></div><div class="xmsg" id="msg" role="status" hidden></div><div id="settings"></div>${foot}`
+    ?`<div class="xhd"><div class="logo">${icon('logo')}</div><b>PageCraft Editor</b>${ver}</div>${warn}<div class="xhero" id="hero"></div><div class="xmsg" id="msg" role="status" hidden></div><div id="settings"></div>${foot}`
     :`<main class="opt"><div class="opth"><div class="logo">${icon('logo')}</div><h1>${esc(t('panel.settingsTitle'))}</h1>${ver}</div>${warn}<div class="xmsg" id="msg" role="status" hidden></div><div class="card" id="settings"></div>${foot}</main>`;
   const $=id=>document.getElementById(id);
   const say=(text,error=false)=>{const m=$('msg');m.hidden=!text;m.textContent=text||'';m.classList.toggle('err',error);};
@@ -34,6 +30,38 @@
   // The tab the panel was opened over, and its content script (added now if the tab predates the extension).
   let tab=null,summary=null;
   if(popup)[tab]=await chrome.tabs.query({active:true,currentWindow:true});
+  function localFileUrl(value){
+    try{const u=new URL(value);if(u.protocol!=='file:'||!(/\.html?$/i.test(u.pathname)))return null;u.hash='';u.search='';return u;}
+    catch{return null;}
+  }
+  async function openLocalTab(){
+    const [active]=await chrome.tabs.query({active:true,currentWindow:true});
+    const u=localFileUrl(active?.url);
+    if(!u||active.id!==tab?.id)throw Error(t('panel.localWrongTab'));
+    if(!await chrome.extension.isAllowedFileSchemeAccess())throw Error(t('panel.localFilePermission'));
+    // Chromium file URLs use XHR in the extension page, not fetch in the content script.
+    const bytes=await new Promise((resolve,reject)=>{
+      const request=new XMLHttpRequest();
+      request.open('GET',u.href);request.responseType='arraybuffer';request.timeout=12000;
+      const limit=20*1024*1024;
+      request.onprogress=e=>{if(e.loaded>limit){reject(Error(t('panel.localFileSize')));request.abort();}};
+      request.onerror=request.ontimeout=request.onabort=()=>reject(Error(t('panel.localReadFailed')));
+      request.onload=()=>{
+        if(!request.response||request.status!==0&&request.status!==200){reject(Error(t('panel.localReadFailed')));return;}
+        const contents=new Uint8Array(request.response);
+        if(contents.length>limit){reject(Error(t('panel.localFileSize')));return;}
+        resolve(contents);
+      };
+      request.send();
+    });
+    let raw;try{raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw Error(t('panel.localFileEncoding'));}
+    if(!raw.trim()||raw.includes('\0'))throw Error(t('panel.localReadFailed'));
+    const [verify]=await chrome.tabs.query({active:true,currentWindow:true});
+    if(verify?.id!==active.id||localFileUrl(verify.url)?.href!==u.href)throw Error(t('panel.localWrongTab'));
+    await chrome.scripting.executeScript({target:{tabId:active.id},files:['local-html-live.js']});
+    const out=await chrome.tabs.sendMessage(active.id,{type:'local-html:live',href:u.href,raw,bom:bytes[0]===239&&bytes[1]===187&&bytes[2]===191,name:decodeURIComponent(u.pathname.split('/').at(-1))},{frameId:0});
+    if(!out?.ok)throw Error(out?.error||t('panel.localReadFailed'));
+  }
   const chatTab=t=>/^https:\/\/(chatgpt\.com|chat\.openai\.com)\//.test(t?.url||'');
   async function call(message,target=tab){
     try{const r=await chrome.tabs.sendMessage(target.id,message);if(r!==undefined)return r;}catch{}
@@ -55,6 +83,26 @@
 
   if(!popup)return;
   $('openTab').onclick=e=>{e.preventDefault();chrome.runtime.openOptionsPage();window.close();};
+  const localHtml=document.createElement('button');
+  localHtml.className='xb ghost';
+  localHtml.type='button';
+  localHtml.textContent=t('panel.openLocalHtml');
+  localHtml.addEventListener('click',async()=>{await chrome.tabs.create({url:chrome.runtime.getURL('local-html.html')});window.close();});
+  const localRow=document.createElement('div');localRow.style.cssText='margin:9px 12px 0;';localRow.append(localHtml);$('hero').after(localRow);
+  if(localFileUrl(tab?.url)){
+    const live=document.createElement('button');live.type='button';live.className='xb pri';live.textContent=t('panel.editLocalTab');
+    live.onclick=async()=>{
+      live.disabled=true;say(t('panel.localReading'));
+      try{await openLocalTab();window.close();}
+      catch(e){say(e.message||t('panel.localReadFailed'),true);}
+      finally{live.disabled=false;}
+    };
+    localRow.style.display='flex';localRow.style.gap='6px';localRow.prepend(live);
+  }else if(!chatTab(tab)){
+    const guide=document.createElement('button');guide.type='button';guide.className='xb ghost';guide.textContent=t('panel.localFileSettings');
+    guide.onclick=()=>chrome.tabs.create({url:'chrome://extensions/?id='+chrome.runtime.id});
+    if(chrome.extension?.isAllowedFileSchemeAccess)chrome.extension.isAllowedFileSchemeAccess().then(ok=>{if(!ok)localRow.append(guide);}).catch(()=>{});
+  }
   const hero=$('hero');
   function drawHero(){
     if(!chatTab(tab)||summary?.page==='other'){

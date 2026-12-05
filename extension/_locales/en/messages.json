@@ -1,14 +1,14 @@
 {
   "extName": {
-    "message": "Chat & Intelligent UI Exporter for ChatGPT",
+    "message": "PageCraft Editor",
     "description": "Extension name (the same in every language)."
   },
   "extDescription": {
-    "message": "Export ChatGPT chats to Markdown, HTML or PDF, with original images and interactive cards. Everything stays on your computer.",
+    "message": "Edit local HTML and export ChatGPT chats and interactive cards to HTML, Markdown, PDF or Obsidian.",
     "description": "Store and chrome://extensions description, at most 132 characters."
   },
   "actionTitle": {
-    "message": "Chat & Intelligent UI Exporter for ChatGPT",
+    "message": "PageCraft Editor",
     "description": "Tooltip of the toolbar button."
   },
   "cmdToggleSidebar": {

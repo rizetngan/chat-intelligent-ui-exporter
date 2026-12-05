@@ -58,7 +58,7 @@ ${turns.map(m => m.author.role === 'user' ? `<div class="u" data-message-id="${m
     await page.waitForFunction(() => document.querySelector('[data-archive-owned="fast-text"]').shadowRoot.querySelectorAll('#list input').length > 0, {timeout:20000});await sleep(500);
     await shot(page, 'sidebar.png');
     // Export the whole chat as one HTML file, then open it.
-    await page.evaluate(() => document.querySelector('[data-archive-owned="fast-text"]').shadowRoot.getElementById('export').click());
+    await page.evaluate(() => document.querySelector('[data-archive-owned="fast-text"]').shadowRoot.getElementById('edit').click());
     let file = null;for (let i = 0; i < 120 && !file; i++) {await sleep(250);file = fs.readdirSync(downloads).find(f => f.endsWith('.html'));}
     if (!file) throw Error('no HTML download');
     const html = await browser.newPage();await html.goto('file:///' + path.join(downloads, file).replace(/\\/g, '/'));await sleep(1500);
@@ -73,7 +73,7 @@ ${turns.map(m => m.author.role === 'user' ? `<div class="u" data-message-id="${m
     await shot(popup, 'popup.png', {clip:{x:0, y:0, width:360, height:Math.floor(height) + 2}});await popup.close().catch(() => {});
     // The ZIP export, for the card picture the Markdown links to.
     await sw.evaluate(() => chrome.storage.local.set({exportKind:'zip'}));await sleep(300);
-    await page.evaluate(() => document.querySelector('[data-archive-owned="fast-text"]').shadowRoot.getElementById('export').click());
+    await page.evaluate(() => document.querySelector('[data-archive-owned="fast-text"]').shadowRoot.getElementById('edit').click());
     let zip = null;for (let i = 0; i < 160 && !zip; i++) {await sleep(250);zip = fs.readdirSync(downloads).find(f => f.endsWith('.zip'));}
     if (!zip) throw Error('no ZIP download');
     const JSZip = require(path.join(root, 'extension/jszip.min.js')), files = await JSZip.loadAsync(fs.readFileSync(path.join(downloads, zip)));

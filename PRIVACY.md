@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Chat & Intelligent UI Exporter for ChatGPT · Last updated: 2026-11-28
+PageCraft Editor · Last updated: 2026-12-05
 
 [中文版见下方](#隐私政策)
 
@@ -10,11 +10,15 @@ The extension exports your ChatGPT conversations to files on your own computer. 
 
 ## What the extension reads, and why
 
-The extension works only on chatgpt.com and chat.openai.com tabs. There, to show its export panel and to export, it reads:
+On chatgpt.com and chat.openai.com tabs, to show its export panel and to export, it reads:
 
 - **The conversation open in that tab**: its messages, attachments, images, generated files and interface-card data, fetched from ChatGPT's own website, in the same way the ChatGPT page loads them.
 - **A temporary sign-in token from that ChatGPT page**: used only to send those requests to ChatGPT. It stays in memory for the duration of the request; it is never saved, exported, or sent anywhere else.
 - **Pictures from search results on images.openai.com**: downloaded without cookies, so they can be put into the export.
+
+## Local HTML editing
+
+After you enable access to file URLs, the editor reads the local HTML you explicitly open or select for editing. It processes the page in the browser. Edits are written only to the copy you download, and the editor does not upload the source or the copy. If the original HTML itself loads remote resources or runs scripts, it still behaves as the original web page does.
 
 ## ChatGPT native demos and their links
 
@@ -41,7 +45,7 @@ The developer never receives any of this.
 ## Network requests
 
 - The extension itself contacts only chatgpt.com / chat.openai.com and images.openai.com, as described above (including making shared links for ChatGPT native demos, when you choose that).
-- **Feedback** opens a Google Form in a new tab, with the extension version, language, Chrome version and operating system filled in. Nothing is sent unless you submit the form yourself, and the form is handled by Google under its own privacy policy.
+- **Feedback** opens the GitHub project page. The extension does not pre-fill or submit a report.
 - **Exported HTML pages and previews behave like ordinary web pages.** If the conversation or a generated component refers to resources on the web (pictures, embedded apps that load libraries or data, links), your browser requests them from those websites when you preview or open the export, which shows those sites your IP address, like any page visit. The map in an exported HTML page shows a picture taken at export; only if you click "view the online map" does it load map tiles from OpenStreetMap.
 
 ## How to delete your data
@@ -55,7 +59,7 @@ The use of information received by this extension adheres to the [Chrome Web Sto
 
 ## Changes and contact
 
-Changes to this policy are published in this file in the public repository, https://github.com/letheli710/chat-intelligent-ui-exporter. Questions: open an issue there, or write to letheli710@gmail.com.
+Changes to this policy are published in this file in the public repository, https://github.com/rizetngan/pagecraft-editor. The original project and its policy remain available from the upstream source linked in the README.
 
 The extension is not affiliated with OpenAI.
 
@@ -63,7 +67,7 @@ The extension is not affiliated with OpenAI.
 
 # 隐私政策
 
-Chat & Intelligent UI Exporter for ChatGPT · 最后更新：2026-11-28
+PageCraft Editor · 最后更新：2026-12-05
 
 ## 概要
 
@@ -71,11 +75,15 @@ Chat & Intelligent UI Exporter for ChatGPT · 最后更新：2026-11-28
 
 ## 扩展读取什么、为什么
 
-扩展只在 chatgpt.com 和 chat.openai.com 标签页上工作。为了显示导出面板和完成导出，它会读取：
+在 chatgpt.com 和 chat.openai.com 标签页上，为了显示导出面板和完成导出，它会读取：
 
 - **该标签页里打开的对话**：消息、附件、图片、生成的文件和界面卡片数据，从 ChatGPT 自己的网站读取，方式和 ChatGPT 页面加载它们一样。
 - **该 ChatGPT 页面的临时登录凭据**：只用来向 ChatGPT 发送上述请求，只在请求期间留在内存里，不会被保存、导出或发往别处。
 - **images.openai.com 上的搜索结果图片**：下载时不带 cookie，用来放进导出文件。
+
+## 本地 HTML 编辑
+
+允许访问文件网址后，编辑器只读取你主动打开编辑或选择导入的本地 HTML。内容在浏览器处理，编辑只写入你下载的副本，工具不会上传源文件或副本。原页面自身引用的网络资源和脚本仍按浏览器原有方式运行。
 
 ## ChatGPT 原生演示和它们的链接
 
@@ -102,7 +110,7 @@ Chat & Intelligent UI Exporter for ChatGPT · 最后更新：2026-11-28
 ## 联网请求
 
 - 扩展自己只会访问 chatgpt.com / chat.openai.com 和 images.openai.com，用途如上（包括你选择时，为 ChatGPT 原生演示生成分享链接）。
-- **反馈**会在新标签页打开一个 Google 表单，并预先填好扩展版本、语言、Chrome 版本和操作系统。你不自己提交就不会发送任何内容；表单由 Google 按其隐私政策处理。
+- **反馈**会打开 GitHub 的项目页。扩展不会预填或提交报告。
 - **导出的 HTML 页面和预览就像普通网页。** 如果对话或生成的组件引用了网上的资源（图片、会加载库或数据的嵌入应用、链接），预览或打开导出文件时，浏览器会向这些网站请求它们，和访问任何网页一样，对方会看到你的 IP 地址。导出 HTML 里的地图显示导出时截取的画面；只有你点“联网查看可拖动地图”时，才会从 OpenStreetMap 加载地图图块。
 
 ## 如何删除数据
@@ -116,6 +124,6 @@ Chat & Intelligent UI Exporter for ChatGPT · 最后更新：2026-11-28
 
 ## 变更与联系
 
-本政策的变更会发布在公开仓库的这个文件里：https://github.com/letheli710/chat-intelligent-ui-exporter 。有问题请在那里提 issue，或写信到 letheli710@gmail.com。
+本政策的变更会发布在公开仓库的这个文件里：https://github.com/rizetngan/pagecraft-editor 。更新与维护信息请见该仓库。
 
 本扩展与 OpenAI 无关。

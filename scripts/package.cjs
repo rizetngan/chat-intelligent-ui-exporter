@@ -1,4 +1,4 @@
-// Builds the store package releases/chat-intelligent-ui-exporter-<version>.zip from extension/ as
+// Builds the store package releases/pagecraft-editor-<version>.zip from extension/ as
 // committed (HEAD), byte for byte as git stores it (LF line endings), never from the working copy:
 // a Windows checkout turns files into CRLF, and an unfinished edit must not reach the store.
 // Uncommitted changes under extension/ are named, and left out of the package.
@@ -14,7 +14,7 @@ const git=(...args)=>execFileSync('git',['-c','core.quotepath=off',...args],{cwd
     zip.file(file.slice('extension/'.length),git('cat-file','blob',`HEAD:${file}`));
   const version=JSON.parse(git('cat-file','blob','HEAD:extension/manifest.json').toString()).version;
   fs.mkdirSync(path.join(root,'releases'),{recursive:true});
-  const output=`releases/chat-intelligent-ui-exporter-${version}.zip`;
+  const output=`releases/pagecraft-editor-${version}.zip`;
   fs.writeFileSync(path.join(root,output),await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}));
   console.log(output);
 })();

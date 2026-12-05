@@ -4,7 +4,7 @@
 (async () => {
   const S=globalThis.ChatExportSettings,UI=globalThis.ChatExportUI,I18n=globalThis.ChatExportI18n,body=document.body;
   const store=S.open();await store.ready.catch(()=>{});
-  I18n.setLocale(store.values?.language||'auto');I18n.fill(document);document.title=`${I18n.t('help.title')} · Chat & Intelligent UI Exporter for ChatGPT`;
+  I18n.setLocale(store.values?.language||'auto');I18n.fill(document);document.title=`${I18n.t('help.title')} · PageCraft Editor`;
   document.head.insertAdjacentHTML('afterbegin',`<style>${UI.css}</style>`);
   body.classList.add('cx');
   const scheme=matchMedia('(prefers-color-scheme: dark)'),theme=()=>body.classList.toggle('dark',scheme.matches);theme();scheme.addEventListener('change',theme);

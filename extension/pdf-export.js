@@ -274,7 +274,7 @@ body{margin:0;background:#e8e8eb;color:#0d0d0d;font:14px/1.65 ${SANS}}
     if (!main) {main = doc.createElement('main');main.id = 'pdf-doc';doc.body.append(main);}
     const header=payload.exportHeader||{},visibleTitle=header.title??parts.title;
     const defaultSource=parts.source&&escapeHtml(t('md.source','\u0001')).replace('\u0001',isExternal(parts.source)?`<a href="${escapeHtml(parts.source)}">${escapeHtml(parts.source)}</a>`:escapeHtml(parts.source));
-    const defaultDetails=[payload.exportedAt&&escapeHtml(t('html.exportedAt',new Date(payload.exportedAt).toLocaleString(I18n.tag,{hour12:false}))),payload.version&&`Chat &amp; Intelligent UI Exporter for ChatGPT ${escapeHtml(payload.version)}`].filter(Boolean).join(' · ');
+    const defaultDetails=[payload.exportedAt&&escapeHtml(t('html.exportedAt',new Date(payload.exportedAt).toLocaleString(I18n.tag,{hour12:false}))),payload.version&&`PageCraft Editor ${escapeHtml(payload.version)}`].filter(Boolean).join(' · ');
     const meta=[typeof header.source==='string'?escapeHtml(header.source):defaultSource,typeof header.details==='string'?escapeHtml(header.details):defaultDetails].filter(Boolean).join(' · ');
     const printHeader=visibleTitle||meta?`<header class="doc-head">${visibleTitle?`<h1>${escapeHtml(visibleTitle)}</h1>`:''}${meta?`<div class="doc-meta">${meta}</div>`:''}</header>`:'';
     main.innerHTML = printHeader + parts.sections.map(s => {

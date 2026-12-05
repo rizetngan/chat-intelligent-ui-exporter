@@ -1,246 +1,72 @@
-<p align="center">
-  <img src="extension/icons/icon128.png" width="96" height="96" alt="">
-</p>
+<div align="center">
 
-<h1 align="center">Chat &amp; Intelligent UI Exporter for ChatGPT</h1>
+# PageCraft Editor
 
-<p align="center">Maintained by <a href="https://github.com/rizetngan">Rizet Ngan</a> · Based on the upstream MIT project by <a href="https://github.com/letheli710">letheli710</a></p>
+**像编辑文档一样编辑本地 HTML，也能整理并导出 ChatGPT 对话。**
 
-<p align="center">
-  Save ChatGPT conversations, including their interactive <b>Intelligent UI</b> cards,<br>
-  as Markdown, HTML, PDF or straight into Obsidian. Everything happens on your computer.
-</p>
+原页直编 · 拖动整块 · 网格建表 · 互动卡片导出
 
-<p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Frizetngan%2Fchat-intelligent-ui-exporter%2Fmain%2Fextension%2Fmanifest.json&query=%24.version&label=version&color=6f8f7f">
-  <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white">
-  <img alt="10 languages" src="https://img.shields.io/badge/UI-10%20languages-8a7f72">
-  <img alt="No tracking" src="https://img.shields.io/badge/data-stays%20local-3f8f5f">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
-</p>
+[![Release](https://img.shields.io/github/v/release/rizetngan/pagecraft-editor?label=release)](https://github.com/rizetngan/pagecraft-editor/releases/latest)
+![Browser](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-3b73d9)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
-<p align="center">
-  <b>English</b> ·
-  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
-  <a href="docs/readme/README.zh-TW.md">繁體中文</a> ·
-  <a href="docs/readme/README.ja.md">日本語</a> ·
-  <a href="docs/readme/README.ko.md">한국어</a> ·
-  <a href="docs/readme/README.es.md">Español</a> ·
-  <a href="docs/readme/README.pt-BR.md">Português</a> ·
-  <a href="docs/readme/README.fr.md">Français</a> ·
-  <a href="docs/readme/README.de.md">Deutsch</a> ·
-  <a href="docs/readme/README.ru.md">Русский</a>
-</p>
+简体中文 · [English](README.en.md)
 
-<p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#what-you-get">What you get</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="PRIVACY.md">Privacy</a> ·
-  <a href="#feedback">Feedback</a>
-</p>
+[功能](#功能) · [方案对比](#为什么用-pagecraft) · [下载安装](#下载安装) · [使用方法](#使用方法) · [兼容性](#兼容性)
 
-<p align="center">
-  <img src="docs/images/sidebar.png" width="860" alt="The export sidebar open beside a ChatGPT conversation, with every message ticked and HTML page chosen as the format">
-</p>
+</div>
 
-## Why this exists
+![在原 HTML 页面里的插入位置打开建表网格](docs/media/local-table-grid.png)
 
-ChatGPT answers are no longer just text. They hold tables, formulas, generated images, files from the code interpreter and, more and more often, **interactive cards** (Intelligent UI) with tabs, sliders and buttons. Copy-paste loses most of that, and ChatGPT's own data export gives you raw JSON.
+*实际编辑界面。插入菜单跟着当前区块走，示例取自仓库中的公开文件。*
 
-This extension reads the conversation the way the ChatGPT page does and writes it out completely:
+PageCraft 由 [rizetngan](https://github.com/rizetngan) 维护，基于 [letheli710 的 Chat & Intelligent UI Exporter](https://github.com/letheli710/chat-intelligent-ui-exporter)。原项目的对话导出与卡片保留能力继续维护；PageCraft 增加了两种工作方式：**像文档一样修改现有 HTML**，以及**在对话导出前先做一遍编辑和校对**。
 
-- **Nothing is lost.** Text stays editable, original images and files are downloaded, and every card is kept as a picture *plus* its text, so it is still searchable.
-- **Cards keep working.** In the HTML export, cards run again: switch tabs, move sliders, see the numbers change.
-- **Private by design.** No server, no account, no analytics, no AI calls. See [PRIVACY.md](PRIVACY.md).
+## 功能
 
-## What you get
+| 场景 | 能做什么 |
+| --- | --- |
+| **当前 HTML 原页编辑** | 点击正文编辑，划词后调整字号、颜色、粗斜体、高亮和链接；原有布局、可兼容的导航与折叠继续工作。 |
+| **区块与表格** | 左侧「＋」插行、表格或图片。用手柄拖动整块；网格拖选建表尺寸。普通表格可增删行列、切换表头、粘贴 Excel 数据。 |
+| **图片和校对** | 插图、换图、拖拽缩放或输入精确宽度、加图注；查找替换、撤销重做、另存副本。 |
+| **ChatGPT 编辑与直出** | 可选择消息后直接导出，或在预览中编辑正文、图片、DIL 卡片与支持的 AppBlock，再导出。消息定位、深浅预览和草稿恢复保留。 |
+| **ChatGPT 导出格式** | HTML、Markdown、Markdown 资源 ZIP、PDF（通过打印对话框）、Obsidian。部分原生演示会按设置保留截图或链接，并非所有卡片都可离线复现。 |
 
-| Format | File | Best for |
+## 为什么用 PageCraft
+
+| 工作方式 | 优点 | 什么时候选 PageCraft |
 | --- | --- | --- |
-| **Markdown text only** | `.md` | Notes apps, quick copies. Markdown with tables, code, formulas and source links. |
-| **Markdown package** | `.zip` | Keeping everything: Markdown, original images, card pictures, attached files and an interactive HTML companion. |
-| **HTML page** | `.html` (or `.html.zip`) | Reading and sharing. Looks like ChatGPT, and the cards are interactive. |
-| **PDF (print)** | via the print dialog | Printing and handing in. Real text you can select and search, A4 layout. |
-| **Obsidian** | a note in your vault | Saves into a folder you pick and opens the note. |
+| 文本编辑器改 HTML | 对源码和脚本控制最完整 | 想直接对着成品改字、调图、排表，而不想逐个找标签 |
+| 把网页复制进在线文档 | 团队协作和评论方便 | 想继续交付原来的 HTML，尽量保留它的布局与可兼容交互 |
+| ChatGPT 自带分享链接 | 快速分享现有对话 | 想删减和校对内容，再带走独立文件或写入自己的 Obsidian 库 |
 
-You can export a whole conversation or only the messages you tick, from saved chats (`/c/…`) and shared links (`/share/…`). Long conversations usually finish in about a second, even with the tab in the background.
+## 下载安装
 
-## Edit before you export
+1. 打开 [Releases](https://github.com/rizetngan/pagecraft-editor/releases/latest)，下载 **pagecraft-editor-1.6.0.zip** 并解压。
+2. Chrome 打开 `chrome://extensions`，Edge 打开 `edge://extensions`，开启「开发者模式」。
+3. 选择「加载已解压的扩展程序」。选解压后**直接含有 `manifest.json`** 的文件夹；从源码 ZIP 安装则选其中的 `extension`。
+4. 要编辑本地文件，在扩展详情中开启「允许访问文件网址」。从旧验收版升级时先停用旧实例；在原安装目录替换并重新加载可延续同一扩展实例。
 
-Open **Edit & Export** from the selection sidebar to work on selected messages before creating a file. Edit text directly in the preview, or use the editor panel for Markdown, code, tables, DIL component trees and source.
+## 使用方法
 
-Images support alt text, captions, width, alignment, replacement, aspect-ratio crop presets and rotation. DIL cards can be edited visually or through source; AppBlock titles and embedded source can also be changed.
+**编辑现有 HTML**：用浏览器直接打开本地 `.html` → 点扩展图标 →「编辑当前 HTML」。左侧菜单插入内容，输入或选中文本后就地编辑。点「另存 HTML」或按 Ctrl/Cmd+S 下载副本，原文件不覆盖。可先用[公开示例](examples/market-notes.html)和[表格粘贴样例](examples/table-paste.tsv)练习。
 
-Switch between **Light** and **Dark** preview themes. The choice is saved with the local draft and carried into HTML and PDF exports. Undo, redo and restore keep edits recoverable.
+**整理 ChatGPT 对话**：在对话页进入选择模式，勾选要保留的消息。点「编辑」打开预览工作台，或点「导出」直接选择格式。各格式的限制见[导出说明](docs/export-formats.md)。
 
-Edited DIL cards and AppBlocks are re-rendered before export. HTML keeps them interactive, and Markdown ZIPs include a standalone interactive HTML companion alongside the Markdown and assets.
+## 兼容性
 
-![Preview-first editing with the editor panel collapsed by default](docs/images/editor-preview-default.png)
+- 适用于支持 Manifest V3 的桌面 Chrome／Edge；从 GitHub 安装，不需要付费或额外账号。使用 ChatGPT 导出仍需要有权访问该对话。
+- 普通静态 HTML 和已适配的部分内嵌数据页面可写回。交互按钮、无法映射到源码的动态内容、复杂表格结构不会被强行改写。
+- 本地 HTML 不会上传给开发者。源网页自身的联网行为，以及可选的 ChatGPT 分享链接，见[隐私说明](PRIVACY.md)。
 
-![DIL, AppBlock and image editing in the dark-mode workbench](docs/images/editor-workbench-dark.png)
+## 开发与致谢
 
-### Intelligent UI cards, kept two ways
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <b>HTML page: the card still works</b><br><br>
-      <img src="docs/images/html-export.png" alt="An exported HTML page showing the Kyoto trip budget card with a Budget / Comfort / Luxury switch, a days slider and a cost table">
-    </td>
-    <td width="50%" valign="top">
-      <b>Markdown: a picture plus searchable text</b><br><br>
-      <img src="docs/images/markdown-card.png" alt="The card drawn as a picture for the Markdown export">
-<pre lang="markdown">![Interactive card](assets/card-a2-1.png)
-
-&gt; [!note]- Card text
-&gt; **Kyoto trip budget** · [Estimate]
-&gt; Options: Budget / **Comfort** / Luxury
-&gt; | Item  | Per day | Total |
-&gt; | Hotel | \$160   | \$480 |
-&gt; …</pre>
-    </td>
-  </tr>
-</table>
-
-Text that a card only shows in another state (another tab, an opened section) is listed under *Card content in other states*, so nothing hides behind a click. The details of every format are in [docs/export-formats.md](docs/export-formats.md).
-
-## Install
-
-> [!NOTE]
-> The Chrome Web Store listing is on its way. Until then, load the extension from this repository.
-
-1. Download this repository ([**Code → Download ZIP**](https://github.com/rizetngan/chat-intelligent-ui-exporter/archive/refs/heads/main.zip)) and unzip it, or `git clone` it.
-2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the `extension` folder.
-4. Open a conversation on [chatgpt.com](https://chatgpt.com). Two buttons appear beside the input box.
-
-Made for Chrome. Other Chromium browsers with Manifest V3 (Edge, Brave) should work too, but are not tested.
-
-## Quick start
-
-<img src="docs/images/popup.png" width="300" align="right" alt="The toolbar panel: the current chat, its export format and the Export HTML button, with settings below">
-
-1. **Open a ChatGPT conversation.**
-2. Choose **Select & Export** beside the input box. In the sidebar, tick the messages to keep and choose **Edit & Export**.
-3. Review or edit the selection in the workbench, then choose a format from **Export**.
-4. You can also open the sidebar with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, or start from the extension icon in the toolbar.
-
-The file goes to your Downloads folder (or wherever you choose, see *Settings*). For Obsidian, you pick your notes folder once; after that, **Save** writes the note and **Open** jumps to it.
-
-<br clear="right">
-
-## How it works
-
-```mermaid
-flowchart LR
-    A["ChatGPT tab<br/><small>your signed-in session</small>"] -->|reads the chat, like the page does| B["Extension<br/><small>runs in your browser</small>"]
-    B -->|"Markdown · ZIP · HTML · PDF · Obsidian"| C[("Your computer")]
+```bash
+npm ci
+npm run build:local-live
+npm test
 ```
 
-- The extension asks ChatGPT's own website for the conversation, with the sign-in your browser already has. It does not scroll the page or take screenshots of it.
-- Cards are drawn by running the card's program in an isolated sandbox page inside the extension, so the picture matches what ChatGPT shows.
-- Nothing goes to a server of ours, because there is none.
+[变更记录](CHANGELOG.md) · [开发说明](docs/DEVELOPMENT.md) · [MIT 许可证](LICENSE) · [第三方许可](extension/THIRD_PARTY_NOTICES.md)
 
-## Settings
-
-Open them from the gear in the sidebar, the toolbar panel, or the extension's options page. The ⓘ next to a setting explains it; some open a page with examples.
-
-<details>
-<summary><b>See the settings page</b></summary>
-<br>
-<img src="docs/images/settings.png" width="560" alt="The settings page: default export, made for Generic or Obsidian, form of the HTML page, file name, Markdown content">
-</details>
-
-| Setting | What it changes |
-| --- | --- |
-| **Made for**: Generic / Obsidian | Generic shows HTML that ChatGPT wrote inside an answer as text, so it reads the same everywhere; Obsidian keeps it working (collapsible blocks, small images). |
-| **Form of the HTML page** | One file (the default, easy to send) or a ZIP with folders (smaller page, better for many pictures). [More](docs/export-formats.md#html-page) |
-| **File name** | Title, title and date, date and title, or a prefix of your own. |
-| **Markdown content** | Obsidian properties (title, source, time, model), message times, role names. |
-| **Picture cards as HTML** (Beta) | Writes image-and-text list cards as HTML side by side instead of a table. |
-| **ChatGPT native demos**: ask each time or export directly; link (Shared / In the chat / None); pictures; placeholder or name only | ChatGPT's native demos (ready-made interactive visualizations by OpenAI) run only in ChatGPT, so they are exported as a picture with a link under it: a shared link made in your ChatGPT, the place in your own chat (only you can open it), or none. By default a card asks each time; with no answer within 8 seconds no shared link is made. A picture that can't be taken becomes a placeholder with the native demo's name. [More](docs/export-formats.md#markdown-package) |
-| **Choose where to save** | Asks for a folder on every export instead of using Downloads. |
-| **Language** | Follows your browser, or pick one of 10 languages. |
-
-## Privacy and permissions
-
-The extension never sends your conversations anywhere. The full policy is in [PRIVACY.md](PRIVACY.md); in short:
-
-| Permission | Why it is needed |
-| --- | --- |
-| `chatgpt.com`, `chat.openai.com` | To show the buttons and read the conversation you are looking at. |
-| `images.openai.com` | To download the pictures from search results, without cookies. |
-| `scripting` | To add the panel to ChatGPT tabs that were already open when the extension was installed or updated. |
-| `downloads` | To save the exported file. |
-| `storage` | To remember your settings, on your computer only. |
-
-> [!TIP]
-> An exported HTML page behaves like any web page: if the chat itself points to pictures or apps on the web, your browser loads them when you open the file. The map stays offline unless you click *Open the draggable map online*.
-
-## FAQ
-
-<details>
-<summary><b>The keyboard shortcut does nothing, or opens the toolbar panel instead of the sidebar.</b></summary>
-
-Chrome only assigns the suggested <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> when the extension is first installed, and not if another extension already uses those keys. Open `chrome://extensions/shortcuts` and set the row **Open / close the export sidebar**. The other row, Chrome's own, opens the toolbar panel. The extension's settings show which key is set right now.
-</details>
-
-<details>
-<summary><b>One HTML file or ZIP?</b></summary>
-
-Both look and work the same. One file is easiest to send but is about a third larger than the pictures in it. With many pictures, ZIP opens faster and lets you take the originals out. When a chat has more than 10 pictures and files, the extension suggests ZIP for you, one click away.
-</details>
-
-<details>
-<summary><b>Some parts of an answer are replaced by a "Removed" box in the HTML page.</b></summary>
-
-When HTML that ChatGPT wrote is kept, anything that could run code (embedded pages, players, forms, script links) is removed before it goes into your file. The box says what was removed and links to [docs/html-filter.md](docs/html-filter.md), which explains each case.
-</details>
-
-<details>
-<summary><b>Does it export the other answers I regenerated?</b></summary>
-
-Not yet: only the answer currently shown on the page. Cards are exported in their default state, because ChatGPT does not save what you clicked; other states are listed as text.
-</details>
-
-<details>
-<summary><b>The images are missing in my Markdown app.</b></summary>
-
-Keep `conversation.md` next to its `assets/` folder; the images are linked relatively. Use **Markdown package (.zip)** to get the images; **Markdown text only** writes just the Markdown.
-</details>
-
-<details>
-<summary><b>Does it work with shared links and the free plan?</b></summary>
-
-Yes. Saved chats and shared links both work, on any plan. You need to be signed in for your own chats; shared links work signed out as long as ChatGPT shows them.
-</details>
-
-<details>
-<summary><b>Is anything sent to OpenAI or to you?</b></summary>
-
-The extension only talks to ChatGPT's website to read the conversation you asked to export, as the page itself does. Nothing is sent to the developer. The *Report a problem* link opens a Google Form, and nothing is sent unless you submit it.
-</details>
-
-## Documentation
-
-- [Export formats in detail](docs/export-formats.md): what each format contains, the ZIP layout, how cards, maps, embedded apps and PDF pages are handled.
-- [What the HTML export removes, and why](docs/html-filter.md)
-- [Privacy policy](PRIVACY.md)
-- [Development guide](docs/DEVELOPMENT.md): building, tests and checks, how the screenshots above are made.
-- [Third-party notices](extension/THIRD_PARTY_NOTICES.md)
-
-## Feedback
-
-- Something broke or could be better? Use **Report a problem** at the bottom of the toolbar panel. It opens a [short form](https://docs.google.com/forms/d/e/1FAIpQLSemj8AaDckqB2NJ_tsb3VW2jG1AxM-NIrmKJMom8IXtjUYgaQ/viewform) with your version and browser filled in.
-- Prefer GitHub? [Open an issue](https://github.com/rizetngan/chat-intelligent-ui-exporter/issues). Please do not attach real conversations, HAR files or cookies.
-- Pull requests are welcome; start with the [development guide](docs/DEVELOPMENT.md).
-
-## Acknowledgements
-
-Built with [marked](https://github.com/markedjs/marked) (Markdown to HTML), [JSZip](https://stuk.github.io/jszip/) (archives) and [Lucide](https://lucide.dev) (card icons). Code-fence sizing and KaTeX annotation extraction are adapted from [otaliptus/chatgpt-markdown-exporter](https://github.com/otaliptus/chatgpt-markdown-exporter). Licenses are in [extension/licenses](extension/licenses).
-
-## License
-
-[MIT](LICENSE). This project is not affiliated with, endorsed by or sponsored by OpenAI. ChatGPT is a trademark of OpenAI.
+原项目及版权归 [letheli710](https://github.com/letheli710/chat-intelligent-ui-exporter)，PageCraft 的后续改动由 Rizet Ngan 维护。本项目与 OpenAI 无隶属关系。

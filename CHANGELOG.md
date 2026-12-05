@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0 · PageCraft Editor
+
+- New project name for this maintained fork, with the original MIT attribution and release history preserved.
+- Edit local HTML directly in its existing browser tab. Insert and drag document blocks, format text, edit links and images, manage ordinary tables, paste spreadsheet data, and find or replace text.
+- Menus stay attached to the selected block, insertion point, image or text. Save an edited copy without overwriting the original.
+- Supported structured handbooks map edits back to their embedded data and retain original navigation and folding. Compatible chapters can exchange document blocks.
+- ChatGPT selection now separates **Edit** and **Export**. Direct export remains available alongside preview-based editing.
+
+
 ## 1.5.0 - 2026-12-02
 
 ### Added

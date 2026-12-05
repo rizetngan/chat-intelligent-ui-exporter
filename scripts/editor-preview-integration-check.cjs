@@ -358,7 +358,7 @@ await page.evaluate(selector=>{
  const side=document.querySelector(selector).shadowRoot;
  if(side.querySelector('#kind,#edit,#preview,#gear2,#fname')||!side.querySelector('#gear')||!side.querySelector('.vpill')||!side.querySelector('#useFolder'))throw Error('Unexpected sidebar controls');
  side.getElementById('answers').click();
- side.getElementById('export').click();
+ side.getElementById('edit').click();
 },sidebarSelector);
 await page.waitForFunction(()=>{
  const workbench=document.querySelector('[data-archive-owned="editor-workbench"]')?.shadowRoot;

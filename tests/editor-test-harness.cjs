@@ -17,7 +17,7 @@ function installEditorHarness(w) {
 
 async function exportViaEditor(w, shadow, kind) {
   w.__mountedEditor = null;
-  shadow.getElementById('export').click();
+  shadow.getElementById('edit').click();
   for (let i=0; i<160 && !w.__mountedEditor; i++) await new Promise(resolve=>setTimeout(resolve,5));
   const editor=w.__mountedEditor;
   if (!editor) throw new Error('The export entry point did not open the editor workbench');

@@ -160,7 +160,7 @@ test('on chatgpt.com the buttons are there, the sidebar opens from them, and not
   assert.equal(p.s.data.exportKind,'md');assert.equal(d.querySelector('[data-kind="md"]').getAttribute('aria-checked'),'true');
   d.querySelector('[data-kind="obsidian"]').click();await new Promise(r=>setTimeout(r));
   assert.equal(p.s.data.exportKind,'obsidian');assert.equal(d.getElementById('dOpen'),null);
-  assert.equal(host.shadowRoot.getElementById('export').textContent,'编辑&导出');assert.ok(!host.shadowRoot.getElementById('obsOpen').hidden);
+  assert.equal(host.shadowRoot.getElementById('edit').textContent,'编辑');assert.ok(!host.shadowRoot.getElementById('obsOpen').hidden);
   d.querySelector('[data-kind="md"]').click();await new Promise(r=>setTimeout(r));
   assert.ok(host.shadowRoot.getElementById('obsOpen').hidden);
   // Opened from 选择, the sidebar reads the chat; a quick selection keeps only the answers.
@@ -171,14 +171,14 @@ test('on chatgpt.com the buttons are there, the sidebar opens from them, and not
   d.querySelector('[data-preset="answers"]').click();await new Promise(r=>setTimeout(r,20));
   assert.equal(s.getElementById('count').textContent,'已选 1 / 2');
   assert.equal(s.getElementById('kind'),null,'the message picker has no export format selector');
-  assert.equal(s.getElementById('edit'),null);
+  assert.equal(s.getElementById('edit').textContent,'编辑');assert.equal(s.getElementById('export').getAttribute('aria-expanded'),'false');
   assert.equal(s.getElementById('preview'),null);
   assert.equal(s.getElementById('gear2'),null);assert.ok(s.getElementById('gear'));
   assert.equal(s.getElementById('fname'),null);assert.ok(s.querySelector('.vpill'));
   assert.equal(s.getElementById('stx').hidden,true,'successful reading status is hidden');
-  s.getElementById('export').click();
+  s.getElementById('edit').click();
   for(let i=0;i<100&&!w.__mountedEditor;i++)await new Promise(r=>setTimeout(r,5));
-  assert.equal(w.__mountedEditor?.draft.order.length,1,'Edit & export opens the workbench with the selected message');
+  assert.equal(w.__mountedEditor?.draft.order.length,1,'Editing opens the workbench with the selected message');
   assert.equal(p.downloads.some(m=>m.type==='archive:download'),false,'nothing downloads before editor confirmation');
   // 在输入框旁显示按钮 off hides them.
   await p.ask({type:'panel:open'});const other=Settings.create({area:p.s.area,events:p.s.events});await other.ready;await other.set({dockShow:false});
@@ -241,7 +241,7 @@ test('the toolbar panel reads the chat\'s summary and exports through the page, 
   const sent=p.downloads.find(m=>m.type==='archive:download');assert.equal(sent.filename,'Sample.md');assert.equal(sent.saveAs,false);
   // With the sidebar open, the editor still comes first; the original auto-close runs after its export.
   await p.ask({type:'panel:open'});assert.ok(!p.host.hidden);
-  const s=p.host.shadowRoot;const previous=p.w.__mountedEditor;s.getElementById('export').click();
+  const s=p.host.shadowRoot;const previous=p.w.__mountedEditor;s.getElementById('edit').click();
   for(let i=0;i<100&&(!p.w.__mountedEditor||p.w.__mountedEditor===previous);i++)await new Promise(r=>setTimeout(r,5));
   assert.ok(p.w.__mountedEditor&&p.w.__mountedEditor!==previous);assert.equal(p.downloads.length,1,'opening the workbench is not itself an export');
   await p.w.__mountedEditor.options.onExport('md',p.w.__mountedEditor.draft);

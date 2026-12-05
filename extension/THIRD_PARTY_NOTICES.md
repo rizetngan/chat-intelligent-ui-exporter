@@ -11,3 +11,9 @@ Card icons are the shapes of Lucide icons (lucide-static 1.48.0, 211 icons, embe
 No remote scripts are loaded. An exported HTML page loads only map tiles from tile.openstreetmap.org when the reader is online and the map option was on.
 
 The exporter implementation is a new prototype. The previously installed proprietary ChatGPT Exporter has not been copied.
+
+## Local HTML workbench
+The bundled Local HTML workbench includes parse5 (MIT) and entities (BSD license).
+See licenses/parse5-MIT.txt and licenses/entities-license.txt.
+The workbench also bundles jsdiff (BSD-3-Clause);
+see licenses/jsdiff-BSD-3-Clause.txt.
