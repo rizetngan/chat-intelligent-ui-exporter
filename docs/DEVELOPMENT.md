@@ -72,4 +72,6 @@ To see how a card falls back, open DevTools in the ChatGPT tab, switch the conso
 
 ## Packaging
 
-`npm run package` writes `releases/chat-intelligent-ui-exporter-<version>.zip` with the contents of `extension/`. Test a package by unzipping it into a new folder and loading that, in a fresh Chrome profile, so a missing file shows up.
+`npm run package` writes `releases/pagecraft-editor-<version>.zip` with the contents of `extension/`. Test a package by unzipping it into a new folder and loading that, in a fresh Chrome profile, so a missing file shows up.
+
+Historical screenshots are kept in their release snapshots. Current public visuals are under docs/media.

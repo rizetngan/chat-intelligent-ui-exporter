@@ -1,6 +1,6 @@
 {
   "name": "pagecraft-editor",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Edit local HTML in place, and edit or export ChatGPT conversations and interactive cards.",
   "scripts": {
     "test": "node --test --test-force-exit tests/*.test.cjs tests/*.test.mjs",

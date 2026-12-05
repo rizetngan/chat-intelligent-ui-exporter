@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1 · Brand consistency
+
+- Use PageCraft Editor consistently across installation metadata, browser windows, package documentation and all translated guides.
+- Point current help, downloads and project links at the PageCraft repository. Keep upstream attribution and historical versions intact.
+
 ## 1.6.0 · PageCraft Editor
 
 - New project name for this maintained fork, with the original MIT attribution and release history preserved.

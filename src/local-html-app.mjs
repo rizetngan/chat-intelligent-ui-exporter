@@ -2,7 +2,7 @@ import {inspect, field, dropArrayItem, component, safeText, editText, swapImage,
 
 const $=id=>document.getElementById(id);
 // The acceptance workbench is in Simplified Chinese. Its static shell uses neutral fallback text.
-const labelsById={fileName:'本地 HTML 编辑器',docMeta:'离线工作台',open:'打开 HTML',revert:'恢复',toggleEditor:'编辑',light:'白色',dark:'黑色',output:'导出 ▾',save:'另存 HTML 副本',start:'选择文件',restore:'恢复草稿',startFresh:'重新开始',outlineTitle:'目录',previewTitle:'预览',toolsTitle:'编辑',locate:'定位预览',replace:'换图片',deleteBlock:'删除选中块',deleteQa:'删除这条问答'};
+const labelsById={fileName:'PageCraft Editor',docMeta:'离线工作台',open:'打开 HTML',revert:'恢复',toggleEditor:'编辑',light:'白色',dark:'黑色',output:'导出 ▾',save:'另存 HTML 副本',start:'选择文件',restore:'恢复草稿',startFresh:'重新开始',outlineTitle:'目录',previewTitle:'预览',toolsTitle:'编辑',locate:'定位预览',replace:'换图片',deleteBlock:'删除选中块',deleteQa:'删除这条问答'};
 for(const [id,value] of Object.entries(labelsById))$(id).textContent=value;
 const translate=[['#empty small','离线编辑'],['#empty h1','打开一份 HTML'],['#empty p','点选页面里的文字或图片，改完另存。原文件不会被覆盖。'],['#empty p.aside','也可以把 .html 文件拖到这里。'],['#outline label','筛选内容']];
 for(const [selector,value] of translate)document.querySelector(selector).textContent=value;
@@ -11,7 +11,7 @@ $('draftControl').lastChild.textContent=' 在此浏览器保留草稿';
 for(const [id,text] of Object.entries({undo:'撤销',redo:'重做',close:'关闭文件',hideEditor:'收起编辑栏'})){ $(id).setAttribute('aria-label',text);$(id).title=text; }
 $('revert').title='恢复到打开时的原件；可撤销';
 $('toolsPane').ariaLabel='编辑工具';
-document.title='本地 HTML 编辑器';
+document.title='PageCraft Editor';
 const cap=20*1024*1024;
 let original, source, name, info, bom, opened=false, groupId='', fieldId='', previewSource='', entries=[], selected=null, active=null, back=[], forward=[], renderGeneration=0;
 const say=(t)=>$('status').textContent=t;
@@ -69,7 +69,7 @@ function updateButtons(){
   $('undo').disabled=!back.length;$('redo').disabled=!forward.length;$('save').disabled=!opened;
   $('revert').disabled=!opened||source===original;
   show('fileActions',opened);
-  $('fileName').textContent=opened?name:'本地 HTML 编辑器';
+  $('fileName').textContent=opened?name:'PageCraft Editor';
   $('docMeta').textContent=opened?(info?.mode==='handbook'?'手册 · '+(info.data.projects.length)+' 个项目':'本地 HTML')+(source!==original?' · 已修改':''):'离线工作台';
   renderRecovery();
 }

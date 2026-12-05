@@ -1,5 +1,5 @@
 (function mount(again={}){
-  const version='1.6.0';
+  const version='1.6.1';
   // On chatgpt.com the manifest keeps this script in every tab (resident.js says so): the
   // selection and export entry beside the input box opens the sidebar. Injected by hand (tests,
   // the live bundle) the sidebar opens at once, and injecting it again shows or hides it.

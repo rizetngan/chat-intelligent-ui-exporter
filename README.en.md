@@ -6,6 +6,8 @@
 
 [简体中文](README.md) · English · [Download](https://github.com/rizetngan/pagecraft-editor/releases/latest)
 
+[繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md) · [Français](docs/readme/README.fr.md) · [Português](docs/readme/README.pt-BR.md) · [Русский](docs/readme/README.ru.md)
+
 </div>
 
 ![The table-size picker anchored to the current insertion point](docs/media/local-table-grid.png)

@@ -4,7 +4,7 @@
     "description": "Extension name (the same in every language)."
   },
   "extDescription": {
-    "message": "ChatGPT の会話を Markdown・HTML・PDF にエクスポート。元画像と対話型カードも保存し、処理はすべてお使いのコンピュータ内で行います。",
+    "message": "ローカル HTML を元のタブで編集し、ChatGPT の会話とインタラクティブカードをエクスポート。",
     "description": "Store and chrome://extensions description, at most 132 characters."
   },
   "actionTitle": {

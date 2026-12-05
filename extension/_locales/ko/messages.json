@@ -4,7 +4,7 @@
     "description": "Extension name (the same in every language)."
   },
   "extDescription": {
-    "message": "ChatGPT 대화를 Markdown, HTML, PDF로 내보내고 원본 이미지와 대화형 카드도 저장합니다. 모든 처리는 내 컴퓨터에서 이루어집니다.",
+    "message": "로컬 HTML을 현재 탭에서 편집하고 ChatGPT 대화와 인터랙티브 카드를 내보냅니다.",
     "description": "Store and chrome://extensions description, at most 132 characters."
   },
   "actionTitle": {

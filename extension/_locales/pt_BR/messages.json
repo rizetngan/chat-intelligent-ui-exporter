@@ -4,7 +4,7 @@
     "description": "Extension name (the same in every language)."
   },
   "extDescription": {
-    "message": "Exporte conversas do ChatGPT para Markdown, HTML ou PDF, com imagens originais e cartões interativos. Tudo fica no seu computador.",
+    "message": "Edite HTML local na própria aba e exporte conversas do ChatGPT com cartões interativos.",
     "description": "Store and chrome://extensions description, at most 132 characters."
   },
   "actionTitle": {

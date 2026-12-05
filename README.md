@@ -14,6 +14,8 @@
 
 [功能](#功能) · [方案对比](#为什么用-pagecraft) · [下载安装](#下载安装) · [使用方法](#使用方法) · [兼容性](#兼容性)
 
+[繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md) · [Français](docs/readme/README.fr.md) · [Português](docs/readme/README.pt-BR.md) · [Русский](docs/readme/README.ru.md)
+
 </div>
 
 ![在原 HTML 页面里的插入位置打开建表网格](docs/media/local-table-grid.png)
@@ -42,7 +44,7 @@ PageCraft 由 [rizetngan](https://github.com/rizetngan) 维护，基于 [letheli
 
 ## 下载安装
 
-1. 打开 [Releases](https://github.com/rizetngan/pagecraft-editor/releases/latest)，下载 **pagecraft-editor-1.6.0.zip** 并解压。
+1. 打开 [Releases](https://github.com/rizetngan/pagecraft-editor/releases/latest)，下载 **pagecraft-editor-版本号.zip** 并解压。
 2. Chrome 打开 `chrome://extensions`，Edge 打开 `edge://extensions`，开启「开发者模式」。
 3. 选择「加载已解压的扩展程序」。选解压后**直接含有 `manifest.json`** 的文件夹；从源码 ZIP 安装则选其中的 `extension`。
 4. 要编辑本地文件，在扩展详情中开启「允许访问文件网址」。从旧验收版升级时先停用旧实例；在原安装目录替换并重新加载可延续同一扩展实例。
